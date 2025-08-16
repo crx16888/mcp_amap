@@ -1,0 +1,343 @@
+2025-08-15 16:36:58,720 - asyncio - DEBUG - Using proactor: IocpProactor
+2025-08-15 16:37:08,218 - DeepSeekAPI - INFO - ==================================================
+2025-08-15 16:37:08,219 - DeepSeekAPI - INFO - 收到用户输入: ??????????????
+2025-08-15 16:37:08,219 - DeepSeekAPI - INFO - 第一次调用DeepSeek...
+2025-08-15 16:37:08,219 - DeepSeekAPI - DEBUG - DeepSeek请求payload: {
+  "model": "deepseek-chat",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一个导航助手，专门处理驾车路线查询。当用户询问路线时，必须调用query_route工具，不要回复任何其他内容。从用户输入中准确提取起点和终点信息。如果用户输入中没有明确的起点或终点，回复：'请提供明确的起点和终点'。重要：不要直接回复用户，必须使用工具调用！示例：用户说'从北京到上海'，起点=北京，终点=上海"
+    },
+    {
+      "role": "user",
+      "content": "??????????????"
+    }
+  ],
+  "temperature": 0.1,
+  "max_tokens": 1024,
+  "frequency_penalty": 0.0,
+  "presence_penalty": 0.0,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "query_route",
+        "description": "当用户询问两地之间的驾车路线时必须调用此工具",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "origin": {
+              "type": "string",
+              "description": "起点地址，例如：'北京天安门'"
+            },
+            "destination": {
+              "type": "string",
+              "description": "终点地址，例如：'上海外滩'"
+            }
+          },
+          "required": [
+            "origin",
+            "destination"
+          ]
+        }
+      }
+    }
+  ],
+  "tool_choice": {
+    "type": "function",
+    "function": {
+      "name": "query_route"
+    }
+  }
+}
+2025-08-15 16:37:08,222 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.deepseek.com:443
+2025-08-15 16:37:08,430 - urllib3.connectionpool - DEBUG - https://api.deepseek.com:443 "POST /v1/chat/completions HTTP/1.1" 200 None
+2025-08-15 16:37:12,570 - DeepSeekAPI - DEBUG - DeepSeek原始响应: {
+  "id": "570b6bfa-863b-45a1-b92c-36605bb21890",
+  "object": "chat.completion",
+  "created": 1755247027,
+  "model": "deepseek-chat",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_0_38788eca-1572-4a7f-9971-080d91cf5830",
+            "type": "function",
+            "function": {
+              "name": "query_route",
+              "arguments": "{\"origin\":\"?\",\"destination\":\"?\"}"
+            }
+          }
+        ]
+      },
+      "logprobs": null,
+      "finish_reason": "tool_calls"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 247,
+    "completion_tokens": 22,
+    "total_tokens": 269,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 247
+  },
+  "system_fingerprint": "fp_8802369eaa_prod0623_fp8_kvcache"
+}
+2025-08-15 16:37:12,571 - DeepSeekAPI - INFO - 模型响应角色: assistant
+2025-08-15 16:37:12,571 - DeepSeekAPI - INFO - 提取的工具参数: {
+  "origin": "?",
+  "destination": "?"
+}
+2025-08-15 16:37:12,571 - DeepSeekAPI - INFO - 调用高德API - 起点: '?', 终点: '?'
+2025-08-15 16:37:12,571 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): restapi.amap.com:443
+2025-08-15 16:37:12,729 - urllib3.connectionpool - DEBUG - https://restapi.amap.com:443 "GET /v3/geocode/geo?key=2d9d0ff0eece00c8f720ce01b4622c4b&address=%3F&output=json HTTP/1.1" 200 69
+2025-08-15 16:37:12,729 - DeepSeekAPI - INFO - 高德API返回结果: {
+  "status": "error",
+  "message": "起点地址解析失败: ENGINE_RESPONSE_DATA_ERROR"
+}
+2025-08-15 16:37:12,729 - DeepSeekAPI - ERROR - 高德API错误: 起点地址解析失败: ENGINE_RESPONSE_DATA_ERROR
+2025-08-15 16:38:10,139 - DeepSeekAPI - INFO - ==================================================
+2025-08-15 16:38:10,140 - DeepSeekAPI - INFO - 收到用户输入: 从北京天安门到上海外滩怎么走
+2025-08-15 16:38:10,140 - DeepSeekAPI - INFO - 第一次调用DeepSeek...
+2025-08-15 16:38:10,140 - DeepSeekAPI - DEBUG - DeepSeek请求payload: {
+  "model": "deepseek-chat",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一个导航助手，专门处理驾车路线查询。当用户询问路线时，必须调用query_route工具，不要回复任何其他内容。从用户输入中准确提取起点和终点信息。如果用户输入中没有明确的起点或终点，回复：'请提供明确的起点和终点'。重要：不要直接回复用户，必须使用工具调用！示例：用户说'从北京到上海'，起点=北京，终点=上海"
+    },
+    {
+      "role": "user",
+      "content": "从北京天安门到上海外滩怎么走"
+    }
+  ],
+  "temperature": 0.1,
+  "max_tokens": 1024,
+  "frequency_penalty": 0.0,
+  "presence_penalty": 0.0,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "query_route",
+        "description": "当用户询问两地之间的驾车路线时必须调用此工具",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "origin": {
+              "type": "string",
+              "description": "起点地址，例如：'北京天安门'"
+            },
+            "destination": {
+              "type": "string",
+              "description": "终点地址，例如：'上海外滩'"
+            }
+          },
+          "required": [
+            "origin",
+            "destination"
+          ]
+        }
+      }
+    }
+  ],
+  "tool_choice": {
+    "type": "function",
+    "function": {
+      "name": "query_route"
+    }
+  }
+}
+2025-08-15 16:38:10,142 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.deepseek.com:443
+2025-08-15 16:38:10,353 - urllib3.connectionpool - DEBUG - https://api.deepseek.com:443 "POST /v1/chat/completions HTTP/1.1" 200 None
+2025-08-15 16:38:14,660 - DeepSeekAPI - DEBUG - DeepSeek原始响应: {
+  "id": "1b93eedb-a86f-425f-815e-ed574ac819ba",
+  "object": "chat.completion",
+  "created": 1755247089,
+  "model": "deepseek-chat",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_0_9c1d5998-596a-4d5d-b8b3-932de8cbce58",
+            "type": "function",
+            "function": {
+              "name": "query_route",
+              "arguments": "{\"origin\":\"北京天安门\",\"destination\":\"上海外滩\"}"
+            }
+          }
+        ]
+      },
+      "logprobs": null,
+      "finish_reason": "tool_calls"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 254,
+    "completion_tokens": 26,
+    "total_tokens": 280,
+    "prompt_tokens_details": {
+      "cached_tokens": 192
+    },
+    "prompt_cache_hit_tokens": 192,
+    "prompt_cache_miss_tokens": 62
+  },
+  "system_fingerprint": "fp_8802369eaa_prod0623_fp8_kvcache"
+}
+2025-08-15 16:38:14,661 - DeepSeekAPI - INFO - 模型响应角色: assistant
+2025-08-15 16:38:14,663 - DeepSeekAPI - INFO - 提取的工具参数: {
+  "origin": "北京天安门",
+  "destination": "上海外滩"
+}
+2025-08-15 16:38:14,663 - DeepSeekAPI - INFO - 调用高德API - 起点: '北京天安门', 终点: '上海外滩'
+2025-08-15 16:38:14,664 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): restapi.amap.com:443
+2025-08-15 16:38:14,805 - urllib3.connectionpool - DEBUG - https://restapi.amap.com:443 "GET /v3/geocode/geo?key=2d9d0ff0eece00c8f720ce01b4622c4b&address=%E5%8C%97%E4%BA%AC%E5%A4%A9%E5%AE%89%E9%97%A8&output=json HTTP/1.1" 200 403
+2025-08-15 16:38:14,805 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): restapi.amap.com:443
+2025-08-15 16:38:14,941 - urllib3.connectionpool - DEBUG - https://restapi.amap.com:443 "GET /v3/geocode/geo?key=2d9d0ff0eece00c8f720ce01b4622c4b&address=%E4%B8%8A%E6%B5%B7%E5%A4%96%E6%BB%A9&output=json HTTP/1.1" 200 None
+2025-08-15 16:38:14,942 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): restapi.amap.com:443
+2025-08-15 16:38:15,305 - urllib3.connectionpool - DEBUG - https://restapi.amap.com:443 "GET /v3/direction/driving?key=2d9d0ff0eece00c8f720ce01b4622c4b&origin=116.397455%2C39.909187&destination=121.497253%2C31.238235&extensions=base&output=json&strategy=32 HTTP/1.1" 200 None
+2025-08-15 16:38:15,339 - DeepSeekAPI - INFO - 高德API返回结果: {
+  "status": "success",
+  "distance": 1230724.0,
+  "duration": 50196.0,
+  "steps": [
+    "向北行驶396米右转",
+    "沿东华门路向东行驶79米左转",
+    "沿东华门路向东北行驶538米右转",
+    "沿东华门大街向东行驶107米右转",
+    "沿南池子大街向南行驶802米左转"
+  ],
+  "summary": "速度最快"
+}
+2025-08-15 16:39:32,745 - DeepSeekAPI - INFO - ==================================================
+2025-08-15 16:39:32,746 - DeepSeekAPI - INFO - 收到用户输入: 从南京大学鼓楼校区到鸡鸣寺怎么走
+2025-08-15 16:39:32,746 - DeepSeekAPI - INFO - 第一次调用DeepSeek...
+2025-08-15 16:39:32,746 - DeepSeekAPI - DEBUG - DeepSeek请求payload: {
+  "model": "deepseek-chat",
+  "messages": [
+    {
+      "role": "system",
+      "content": "你是一个导航助手，专门处理驾车路线查询。当用户询问路线时，必须调用query_route工具，不要回复任何其他内容。从用户输入中准确提取起点和终点信息。如果用户输入中没有明确的起点或终点，回复：'请提供明确的起点和终点'。重要：不要直接回复用户，必须使用工具调用！示例：用户说'从北京到上海'，起点=北京，终点=上海"
+    },
+    {
+      "role": "user",
+      "content": "从南京大学鼓楼校区到鸡鸣寺怎么走"
+    }
+  ],
+  "temperature": 0.1,
+  "max_tokens": 1024,
+  "frequency_penalty": 0.0,
+  "presence_penalty": 0.0,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "query_route",
+        "description": "当用户询问两地之间的驾车路线时必须调用此工具",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "origin": {
+              "type": "string",
+              "description": "起点地址，例如：'北京天安门'"
+            },
+            "destination": {
+              "type": "string",
+              "description": "终点地址，例如：'上海外滩'"
+            }
+          },
+          "required": [
+            "origin",
+            "destination"
+          ]
+        }
+      }
+    }
+  ],
+  "tool_choice": {
+    "type": "function",
+    "function": {
+      "name": "query_route"
+    }
+  }
+}
+2025-08-15 16:39:32,746 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): api.deepseek.com:443
+2025-08-15 16:39:32,944 - urllib3.connectionpool - DEBUG - https://api.deepseek.com:443 "POST /v1/chat/completions HTTP/1.1" 200 None
+2025-08-15 16:39:37,758 - DeepSeekAPI - DEBUG - DeepSeek原始响应: {
+  "id": "7d23b958-0df1-4a2c-a22a-e3a7a66a5a44",
+  "object": "chat.completion",
+  "created": 1755247172,
+  "model": "deepseek-chat",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "index": 0,
+            "id": "call_0_037e7e9d-bcdb-4d02-9b16-4a25857cf1fd",
+            "type": "function",
+            "function": {
+              "name": "query_route",
+              "arguments": "{\"origin\":\"南京大学鼓楼校区\",\"destination\":\"鸡鸣寺\"}"
+            }
+          }
+        ]
+      },
+      "logprobs": null,
+      "finish_reason": "tool_calls"
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 256,
+    "completion_tokens": 28,
+    "total_tokens": 284,
+    "prompt_tokens_details": {
+      "cached_tokens": 192
+    },
+    "prompt_cache_hit_tokens": 192,
+    "prompt_cache_miss_tokens": 64
+  },
+  "system_fingerprint": "fp_8802369eaa_prod0623_fp8_kvcache"
+}
+2025-08-15 16:39:37,759 - DeepSeekAPI - INFO - 模型响应角色: assistant
+2025-08-15 16:39:37,759 - DeepSeekAPI - INFO - 提取的工具参数: {
+  "origin": "南京大学鼓楼校区",
+  "destination": "鸡鸣寺"
+}
+2025-08-15 16:39:37,759 - DeepSeekAPI - INFO - 调用高德API - 起点: '南京大学鼓楼校区', 终点: '鸡鸣寺'
+2025-08-15 16:39:37,760 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): restapi.amap.com:443
+2025-08-15 16:39:37,919 - urllib3.connectionpool - DEBUG - https://restapi.amap.com:443 "GET /v3/geocode/geo?key=2d9d0ff0eece00c8f720ce01b4622c4b&address=%E5%8D%97%E4%BA%AC%E5%A4%A7%E5%AD%A6%E9%BC%93%E6%A5%BC%E6%A0%A1%E5%8C%BA&output=json HTTP/1.1" 200 427
+2025-08-15 16:39:37,921 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): restapi.amap.com:443
+2025-08-15 16:39:38,043 - urllib3.connectionpool - DEBUG - https://restapi.amap.com:443 "GET /v3/geocode/geo?key=2d9d0ff0eece00c8f720ce01b4622c4b&address=%E9%B8%A1%E9%B8%A3%E5%AF%BA&output=json HTTP/1.1" 200 None
+2025-08-15 16:39:38,045 - urllib3.connectionpool - DEBUG - Starting new HTTPS connection (1): restapi.amap.com:443
+2025-08-15 16:39:38,389 - urllib3.connectionpool - DEBUG - https://restapi.amap.com:443 "GET /v3/direction/driving?key=2d9d0ff0eece00c8f720ce01b4622c4b&origin=118.779613%2C32.055085&destination=106.137353%2C34.010949&extensions=base&output=json&strategy=32 HTTP/1.1" 200 None
+2025-08-15 16:39:38,423 - DeepSeekAPI - INFO - 高德API返回结果: {
+  "status": "success",
+  "distance": 1408662.0,
+  "duration": 58213.0,
+  "steps": [
+    "沿三江路向西行驶46米右转",
+    "沿西南路向北行驶101米左转",
+    "向西行驶83米右转",
+    "沿汇文路向西北行驶354米右转",
+    "沿金银街向北行驶96米左转"
+  ],
+  "summary": "速度最快"
+}
